@@ -294,13 +294,13 @@
     const realReductionPct = Math.round(((base.total_verified_findings - after.total_verified_findings) / Math.max(1, base.total_verified_findings)) * 100);
     document.getElementById('compare-content').innerHTML = `
       <div class="panel">
-        <h2>Before vs. After Day-1 Conduit Cut — Real Lab Comparison</h2>
-        <div class="panel-sub">A raw scanner reports <strong>${total} alerts</strong>. Without Talonis, teams triage all ${total} manually. Below compares the exact same ${total} alerts before and after revoking rule <code>LAB-FW-002-MISCONFIG</code> (<code>IDMZ &rarr; BESS PLC TCP/502</code>). Both <code>passive</code> and <code>safe-ot</code> compute the same deterministic attack paths from firewall ACLs; <code>safe-ot</code> adds live read-only packet proof on reachable hops.</div>
+        <h2>Before vs. After Firewall Fix — Real Lab Comparison</h2>
+        <div class="panel-sub">A raw scanner reports <strong>${total} alerts</strong>. The <strong>only</strong> variable changed between the two runs below is revoking firewall rule <code>LAB-FW-002-MISCONFIG</code> (<code>IDMZ &rarr; BESS PLC TCP/502</code>). The shift from <code>50.0%</code> to <code>66.7%</code> is caused by closing that firewall path — <strong>not</strong> by switching scan mode (<code>passive</code> and <code>safe-ot</code> produce the exact same reachability graph).</div>
         <div class="kpis" style="margin-top:14px;">
-          <div class="kpi"><div class="k-lbl">False Positives Filtered by Talonis</div><div class="k-val" style="color:#22c55e;">${after.noise_reduction_pct}%</div><div class="k-sub">${after.total_filtered_false_positives} of ${total} raw alerts ruled out (was ${base.total_filtered_false_positives}/${total} = ${base.noise_reduction_pct}%)</div><div class="meter"><div style="width:${Math.min(100, after.noise_reduction_pct)}%;"></div></div></div>
-          <div class="kpi"><div class="k-lbl">Actionable Real Risks</div><div class="k-val">${base.total_verified_findings} &rarr; <span style="color:#f59e0b;">${after.total_verified_findings}</span></div><div class="k-sub">-${realReductionPct}% real risk after firewall fix (down from ${total} raw alerts)</div></div>
+          <div class="kpi"><div class="k-lbl">Unreachable Alerts Filtered</div><div class="k-val" style="color:#22c55e;">${base.total_filtered_false_positives}/${total} &rarr; ${after.total_filtered_false_positives}/${total}</div><div class="k-sub">${base.noise_reduction_pct}% &rarr; ${after.noise_reduction_pct}% (same 6 alerts; +1 alert blocked by the new deny rule)</div><div class="meter"><div style="width:${Math.min(100, after.noise_reduction_pct)}%;"></div></div></div>
+          <div class="kpi"><div class="k-lbl">Real Reachable Risks</div><div class="k-val">${base.total_verified_findings} &rarr; <span style="color:#f59e0b;">${after.total_verified_findings}</span></div><div class="k-sub">-${realReductionPct}% real exposure after blocking <code>IDMZ &rarr; PLC</code> (down from ${total} raw alerts)</div></div>
           <div class="kpi"><div class="k-lbl">Reachable Attack Paths</div><div class="k-val">${base.attack_paths.length} &rarr; <span style="color:#f59e0b;">${remaining.length}</span></div><div class="k-sub">${eliminated.length} critical L1 path cut, ${remaining.length} IT/IDMZ open</div></div>
-          <div class="kpi"><div class="k-lbl">Residual Risk</div><div class="k-val" style="font-size:17px;color:#f59e0b;">${after.total_verified_findings} OPEN</div><div class="k-sub">Requires scheduled patching</div></div>
+          <div class="kpi"><div class="k-lbl">Residual Risk</div><div class="k-val" style="font-size:17px;color:#f59e0b;">${after.total_verified_findings} OPEN</div><div class="k-sub">True reachable vulnerabilities are never hidden</div></div>
         </div>
       </div>
       <div class="panel">
@@ -523,7 +523,7 @@
 
   async function boot() {
     try {
-      const resp = await fetch('/data/demo_bundle.json?v=3', { cache: 'no-cache' });
+      const resp = await fetch('/data/demo_bundle.json?v=4', { cache: 'no-cache' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       STATE.data = await resp.json();
       const firstPaths = currentRun().dossier.attack_paths || [];

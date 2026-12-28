@@ -7,8 +7,8 @@
       "mode": "passive",
       "report_url": "reports/sat-offline.html",
       "dossier": {
-        "run_id": "talonis-20261228T211521Z",
-        "generated_at": "2026-12-28T21:15:21.431084+00:00",
+        "run_id": "talonis-20261228T222227Z",
+        "generated_at": "2026-12-28T22:22:27.959662+00:00",
         "site_name": "Valverde 50MW BESS & Solar Substation (Anonymized SAT)",
         "environment_type": "energy_bess_microgrid",
         "mode": "passive",
@@ -667,16 +667,16 @@
             "reason_code": "PASSIVE_OFFLINE_ALLOWED",
             "reason_detail": "Offline analysis permitted in passive mode",
             "requires_human_approval": false,
-            "evaluated_at": "2026-12-28T21:15:21.426371+00:00"
+            "evaluated_at": "2026-12-28T22:22:27.956203+00:00"
           }
         ],
-        "audit_log_path": "outputs/talonis-20261228T211521Z_audit.jsonl",
+        "audit_log_path": "outputs/talonis-20261228T222227Z_audit.jsonl",
         "human_signoff_notice": "Automated validation and regulatory mapping produced by Talonis support\u2014and do not legally replace\u2014qualified human engineering sign-off, accredited NIS2/ACN audit review, or Notified Body conformity assessment under EU CRA and Machinery Regulation (2023/1230)."
       },
       "audit_events": [
         {
-          "timestamp": "2026-12-28T21:15:21.345800+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:27.863657+00:00",
+          "run_id": "talonis-20261228T222227Z",
           "event_type": "run_initialized",
           "mode": "passive",
           "staging_phase": "sat-offline",
@@ -691,8 +691,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:21.423514+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:27.952291+00:00",
+          "run_id": "talonis-20261228T222227Z",
           "event_type": "recon_completed",
           "mode": "passive",
           "staging_phase": "sat-offline",
@@ -709,8 +709,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:21.426423+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:27.956243+00:00",
+          "run_id": "talonis-20261228T222227Z",
           "event_type": "guardrail_allow",
           "mode": "passive",
           "staging_phase": "sat-offline",
@@ -726,8 +726,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:21.428546+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:27.957558+00:00",
+          "run_id": "talonis-20261228T222227Z",
           "event_type": "path_validation_completed",
           "mode": "passive",
           "staging_phase": "sat-offline",
@@ -738,15 +738,15 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:21.615998+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:28.209537+00:00",
+          "run_id": "talonis-20261228T222227Z",
           "event_type": "compliance_report_generated",
           "mode": "passive",
           "staging_phase": "sat-offline",
           "payload": {
-            "html_report_path": "talonis-20261228T211521Z_compliance_dossier.html",
-            "pdf_report_path": "talonis-20261228T211521Z_compliance_dossier.pdf",
-            "pdf_sha256": "f151f35e02c09ec15fe5510f4b251a55732b161782e714bf7c89190ba4f932f9",
+            "html_report_path": "talonis-20261228T222227Z_compliance_dossier.html",
+            "pdf_report_path": "talonis-20261228T222227Z_compliance_dossier.pdf",
+            "pdf_sha256": "8fd9d27104a8aadb904dc7fe94611efb69156facacd7a15ac13a82b19d982ca6",
             "llm_status": "deterministic_disabled",
             "rejected_narrative_ids": [],
             "total_ingested_findings": 8,
@@ -759,13 +759,13 @@
     },
     "fat-safe-ot": {
       "key": "fat-safe-ot",
-      "label": "FAT Safe-OT Lab (Misconfigured)",
-      "subtitle": "va_export.json \u00b7 read-only Modbus/HTTP/OPC UA proof",
+      "label": "FAT Safe-OT Lab (Baseline)",
+      "subtitle": "va_export.json \u00b7 6 alerts, open IDMZ->PLC rule",
       "mode": "safe-ot",
       "report_url": "reports/fat-safe-ot.html",
       "dossier": {
-        "run_id": "talonis-20261228T211521Z",
-        "generated_at": "2026-12-28T21:15:24.130168+00:00",
+        "run_id": "talonis-20261228T222228Z",
+        "generated_at": "2026-12-28T22:22:30.060251+00:00",
         "site_name": "Talonis Isolated FAT / Testbed BESS Rack (172.28.0.0/24)",
         "environment_type": "energy_bess_testbed",
         "mode": "safe-ot",
@@ -1253,7 +1253,7 @@
             "reason_code": "OFFLINE_ANALYSIS_ALLOWED",
             "reason_detail": "Offline path verification permitted",
             "requires_human_approval": false,
-            "evaluated_at": "2026-12-28T21:15:21.781974+00:00"
+            "evaluated_at": "2026-12-28T22:22:28.297349+00:00"
           },
           {
             "action_id": "ACT-01",
@@ -1262,7 +1262,7 @@
             "reason_code": "SAFE_OT_READ_ONLY_ALLOWED",
             "reason_detail": "Read-only http_banner_check on 172.28.0.10:8080 passed all guardrails",
             "requires_human_approval": false,
-            "evaluated_at": "2026-12-28T21:15:21.782884+00:00"
+            "evaluated_at": "2026-12-28T22:22:28.297930+00:00"
           },
           {
             "action_id": "ACT-02",
@@ -1271,7 +1271,7 @@
             "reason_code": "SAFE_OT_READ_ONLY_ALLOWED",
             "reason_detail": "Read-only http_banner_check on 172.28.0.20:8080 passed all guardrails",
             "requires_human_approval": false,
-            "evaluated_at": "2026-12-28T21:15:22.304449+00:00"
+            "evaluated_at": "2026-12-28T22:22:28.818835+00:00"
           },
           {
             "action_id": "ACT-03",
@@ -1280,16 +1280,16 @@
             "reason_code": "SAFE_OT_READ_ONLY_ALLOWED",
             "reason_detail": "Read-only modbus_read_holding_registers on 172.28.0.30:502 passed all guardrails",
             "requires_human_approval": false,
-            "evaluated_at": "2026-12-28T21:15:22.825847+00:00"
+            "evaluated_at": "2026-12-28T22:22:29.340180+00:00"
           }
         ],
-        "audit_log_path": "outputs/talonis-20261228T211521Z_audit.jsonl",
+        "audit_log_path": "outputs/talonis-20261228T222228Z_audit.jsonl",
         "human_signoff_notice": "Automated validation and regulatory mapping produced by Talonis support\u2014and do not legally replace\u2014qualified human engineering sign-off, accredited NIS2/ACN audit review, or Notified Body conformity assessment under EU CRA and Machinery Regulation (2023/1230)."
       },
       "audit_events": [
         {
-          "timestamp": "2026-12-28T21:15:21.743298+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:28.266848+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "run_initialized",
           "mode": "safe-ot",
           "staging_phase": "testbed",
@@ -1304,8 +1304,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:21.779890+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:28.295885+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "recon_completed",
           "mode": "safe-ot",
           "staging_phase": "testbed",
@@ -1322,8 +1322,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:21.782037+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:28.297381+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "guardrail_allow",
           "mode": "safe-ot",
           "staging_phase": "testbed",
@@ -1339,8 +1339,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:21.782935+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:28.297953+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "guardrail_allow",
           "mode": "safe-ot",
           "staging_phase": "testbed",
@@ -1356,8 +1356,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:22.304528+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:28.818878+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "guardrail_allow",
           "mode": "safe-ot",
           "staging_phase": "testbed",
@@ -1373,8 +1373,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:22.825924+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:29.340239+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "guardrail_allow",
           "mode": "safe-ot",
           "staging_phase": "testbed",
@@ -1390,8 +1390,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:23.894278+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:29.805235+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "safe_ot_tool_executed",
           "mode": "safe-ot",
           "staging_phase": "testbed",
@@ -1406,8 +1406,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:24.124390+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:30.049633+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "safe_ot_tool_executed",
           "mode": "safe-ot",
           "staging_phase": "testbed",
@@ -1422,8 +1422,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:24.127565+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:30.056925+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "safe_ot_tool_executed",
           "mode": "safe-ot",
           "staging_phase": "testbed",
@@ -1438,8 +1438,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:24.128338+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:30.057782+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "path_validation_completed",
           "mode": "safe-ot",
           "staging_phase": "testbed",
@@ -1450,15 +1450,15 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:24.334952+00:00",
-          "run_id": "talonis-20261228T211521Z",
+          "timestamp": "2026-12-28T22:22:30.182577+00:00",
+          "run_id": "talonis-20261228T222228Z",
           "event_type": "compliance_report_generated",
           "mode": "safe-ot",
           "staging_phase": "testbed",
           "payload": {
-            "html_report_path": "talonis-20261228T211521Z_compliance_dossier.html",
-            "pdf_report_path": "talonis-20261228T211521Z_compliance_dossier.pdf",
-            "pdf_sha256": "8c209016a6b3945ffa33b3e3940167cde0b8c7fab2799e9966df77947e521ba6",
+            "html_report_path": "talonis-20261228T222228Z_compliance_dossier.html",
+            "pdf_report_path": "talonis-20261228T222228Z_compliance_dossier.pdf",
+            "pdf_sha256": "6467b2aa50a745fc2f940d910ad1fb2e1aa22fa397d003d56e95ad280b14446c",
             "llm_status": "deterministic_disabled",
             "rejected_narrative_ids": [],
             "total_ingested_findings": 6,
@@ -1469,47 +1469,314 @@
         }
       ]
     },
-    "sat-hardened": {
-      "key": "sat-hardened",
-      "label": "Post-Remediation Hardened",
-      "subtitle": "va_export_hardened.json \u00b7 segmented ACLs",
+    "fat-remediated": {
+      "key": "fat-remediated",
+      "label": "After Day-1 Conduit Cut",
+      "subtitle": "Same 6 alerts \u00b7 IDMZ->PLC blocked, IT/HMI open",
       "mode": "passive",
-      "report_url": "reports/sat-hardened.html",
+      "report_url": "reports/fat-remediated.html",
       "dossier": {
-        "run_id": "talonis-20261228T211526Z",
-        "generated_at": "2026-12-28T21:15:26.434205+00:00",
-        "site_name": "Talonis Post-Remediation Hardened BESS Rack (172.28.0.0/24)",
+        "run_id": "talonis-20261228T222232Z",
+        "generated_at": "2026-12-28T22:22:32.413466+00:00",
+        "site_name": "Talonis FAT BESS Rack (After Cutting IDMZ->PLC Rule)",
         "environment_type": "energy_bess_testbed",
         "mode": "passive",
         "staging_phase": "sat-offline",
         "scope_authorization_hash": "6c28b2f804e829ccef5f66f705bcc0f34b1a06081649e2e758e53db1c6eb2f91",
-        "input_bundle_sha256": "30fc2e66eeca33858e9ba45f8d81579614a8de268d6ae35872e6d1162813a342",
+        "input_bundle_sha256": "dd1015318a7196693e2c8544a58b48e6893dcbdb97b7fd8b4379026b081c8825",
         "model_id": "qwen3.5:2b",
         "llm_status": "deterministic_disabled",
-        "total_ingested_findings": 1,
-        "total_verified_findings": 0,
-        "total_filtered_false_positives": 1,
-        "noise_reduction_pct": 100.0,
+        "total_ingested_findings": 6,
+        "total_verified_findings": 2,
+        "total_filtered_false_positives": 4,
+        "noise_reduction_pct": 66.7,
         "total_guardrail_allows": 1,
         "total_guardrail_aborts": 0,
-        "executive_summary": "Talonis evaluated 1 third-party vulnerability and SBOM alerts for Talonis Post-Remediation Hardened BESS Rack (172.28.0.0/24) in passive mode. Deterministic Purdue-zone and firewall reachability analysis confirmed 0 exploitable findings across 0 attack paths while filtering 1 unreachable or compensated false positives (100.0% alert noise reduction). No reachable IT/OT attack paths were identified. Guardrail safety governance logged 0 blocked/aborted actions. All cited MITRE ATT&CK for ICS, CVE/CWE, NIS2 (D.Lgs. 138/2024 / ACN), CRA, EU Machinery Regulation (2023/1230), IEC 62443, and Terna Annex controls were verified against the local corpus.",
-        "attack_paths": [],
+        "executive_summary": "Talonis evaluated 6 third-party vulnerability and SBOM alerts for Talonis FAT BESS Rack (After Cutting IDMZ->PLC Rule) in passive mode. Deterministic Purdue-zone and firewall reachability analysis confirmed 2 exploitable findings across 2 attack paths while filtering 4 unreachable or compensated false positives (66.7% alert noise reduction). Highest-impact chain PATH-02 reaches idmz-scada-hmi-01 (L3.5, impact 6.75/10, status confirmed_offline). Guardrail safety governance logged 0 blocked/aborted actions. All cited MITRE ATT&CK for ICS, CVE/CWE, NIS2 (D.Lgs. 138/2024 / ACN), CRA, EU Machinery Regulation (2023/1230), IEC 62443, and Terna Annex controls were verified against the local corpus.",
+        "attack_paths": [
+          {
+            "path_id": "PATH-02",
+            "entry_asset_id": "it-bastion-01",
+            "target_asset_id": "idmz-scada-hmi-01",
+            "target_purdue_level": "L3.5",
+            "steps": [
+              {
+                "step_index": 1,
+                "source_asset_id": "it-bastion-01",
+                "target_asset_id": "idmz-scada-hmi-01",
+                "target_ip": "172.28.0.20",
+                "target_port": 8080,
+                "protocol": "http",
+                "technique_hint": "Pivot corporate_it -> idmz via http:8080",
+                "via_rule_id": "LAB-FW-001",
+                "verification_status": "offline_verified",
+                "evidence_snippet": "Permitted by rule LAB-FW-001 to idmz-scada-hmi (172.28.0.20:8080)."
+              }
+            ],
+            "related_finding_ids": [
+              "FAT-002"
+            ],
+            "physical_impact_score": 6.75,
+            "physical_impact_rationale": "idmz-scada-hmi (L3.5 scada_hmi): Staging IDMZ SCADA HMI & historian web portal.",
+            "exploitability_status": "confirmed_offline",
+            "mitre_ics_ids": [
+              "T0800",
+              "T0801",
+              "T0817",
+              "T0831"
+            ]
+          },
+          {
+            "path_id": "PATH-01",
+            "entry_asset_id": "external-perimeter",
+            "target_asset_id": "it-bastion-01",
+            "target_purdue_level": "L4",
+            "steps": [
+              {
+                "step_index": 1,
+                "source_asset_id": "external-perimeter",
+                "target_asset_id": "it-bastion-01",
+                "target_ip": "172.28.0.10",
+                "target_port": 8080,
+                "protocol": "http",
+                "technique_hint": "Direct perimeter exposure on entry asset",
+                "via_rule_id": "ENTRY_POINT_EXPOSED",
+                "verification_status": "offline_verified",
+                "evidence_snippet": "Entry asset it-bastion (172.28.0.10) exposes port 8080."
+              }
+            ],
+            "related_finding_ids": [
+              "FAT-001"
+            ],
+            "physical_impact_score": 2.9,
+            "physical_impact_rationale": "it-bastion (L4 workstation): Staging IT operations portal bridging engineers to the IDMZ.",
+            "exploitability_status": "confirmed_offline",
+            "mitre_ics_ids": [
+              "T0800",
+              "T0817",
+              "T0831",
+              "T0846"
+            ]
+          }
+        ],
         "graph_assets": [
+          {
+            "asset_id": "it-bastion-01",
+            "hostname": "it-bastion",
+            "purdue_level": "L4",
+            "asset_type": "workstation"
+          },
+          {
+            "asset_id": "idmz-scada-hmi-01",
+            "hostname": "idmz-scada-hmi",
+            "purdue_level": "L3.5",
+            "asset_type": "scada_hmi"
+          },
           {
             "asset_id": "ot-bess-plc-01",
             "hostname": "ot-bess-plc",
             "purdue_level": "L1",
             "asset_type": "bess_plc"
+          },
+          {
+            "asset_id": "ot-inverter-gw-01",
+            "hostname": "ot-inverter-gw",
+            "purdue_level": "L1",
+            "asset_type": "inverter_gateway"
+          },
+          {
+            "asset_id": "ot-safety-relay-01",
+            "hostname": "ot-safety-relay",
+            "purdue_level": "L1",
+            "asset_type": "safety_plc"
           }
         ],
-        "verified_findings": [],
+        "verified_findings": [
+          {
+            "finding_id": "FAT-002",
+            "asset_id": "idmz-scada-hmi-01",
+            "asset_hostname": "idmz-scada-hmi",
+            "purdue_level": "L3.5",
+            "title": "IDMZ SCADA Web HMI Portal Weak Auth & Default Credentials",
+            "severity": "critical",
+            "cve_ids": [
+              "CVE-2023-28408"
+            ],
+            "cwe_ids": [
+              "CWE-287",
+              "CWE-798"
+            ],
+            "mitre_ics_ids": [
+              "T0800",
+              "T0801",
+              "T0817",
+              "T0831"
+            ],
+            "unverified_identifiers": [],
+            "attack_path_id": "PATH-02",
+            "verification_mode": "passive_offline",
+            "evidence_snippet": "Candidate finding awaiting safe-ot read-only banner verification",
+            "physical_impact_rationale": "idmz-scada-hmi (L3.5 scada_hmi): Staging IDMZ SCADA HMI & historian web portal.",
+            "compliance_mappings": [
+              {
+                "framework": "NIS2",
+                "control_id": "NIS2-Art.21(2)(i)",
+                "title": "Access Control & Asset Management",
+                "clause_summary": "Requires strict role-based access control, elimination of default credentials, and segmented conduits protecting critical OT controllers.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "ACN",
+                "control_id": "ACN-Det.379907/2025-PR.AC",
+                "title": "ACN Baseline Controls \u2014 Identity, Authentication & Zone Segmentation",
+                "clause_summary": "Italian ACN Determinazione 379907/2025 mandates strong authentication at IT/OT boundaries and strict firewall enforcement across IDMZ conduits.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "IEC_62443",
+                "control_id": "IEC-62443-3-3-SR1.1",
+                "title": "Human User Identification and Authentication Control",
+                "clause_summary": "All human users accessing HMI, SCADA, or bastion portals must be uniquely identified and authenticated; default accounts must be disabled.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "CRA",
+                "control_id": "CRA-AnnexI-PartI-2(a)",
+                "title": "Secure by Default Configuration",
+                "clause_summary": "Products with digital elements must be delivered with secure-by-default configurations, free from active default credentials or unnecessary exposed ports.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "EU_MACHINERY_2023_1230",
+                "control_id": "MACH-2023/1230-AnnexIII-1.2.1",
+                "title": "Safety and Reliability of Control Systems",
+                "clause_summary": "Control systems must withstand foreseeable external influences and unauthorized logical manipulation without triggering unsafe physical states.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "TERNA",
+                "control_id": "TERNA-Allegato-A.13",
+                "title": "Terna Annex A.13 \u2014 SCADA & Telemetry Interface Security",
+                "clause_summary": "Defines technical and security separation requirements for plant SCADA/RTU telemetry links connected to the Italian transmission grid.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "NIS2",
+                "control_id": "NIS2-Art.21(2)(e)",
+                "title": "Security in Network Acquisition, Development & Vulnerability Handling",
+                "clause_summary": "Mandates structured vulnerability handling, acceptance testing (FAT/SAT), and verified patching or compensating controls for network-reachable flaws.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "ACN",
+                "control_id": "ACN-Det.379907/2025-ID.AM",
+                "title": "ACN Baseline Controls \u2014 IT/OT Asset & Data Flow Inventory",
+                "clause_summary": "Mandates complete visibility of hardware, firmware, exposed services, and inter-zone communication flows across operational facilities.",
+                "verified_in_corpus": true
+              }
+            ],
+            "remediation": {
+              "immediate_compensating_control": "Disable default operator/vendor accounts on idmz-scada-hmi immediately, enforce unique RBAC + MFA at the IDMZ boundary, and restrict LAB-FW-001 to authorized jump-host source IPs over TLS.",
+              "maintenance_window_fix": "Upgrade WebHMI/portal package to remediate CVE-2023-28408 and enable reverse-proxy TLS termination with session timeouts.",
+              "conduit_rule_action": "Scope LAB-FW-001 to authenticated jump-host subnet and block plaintext HTTP where TLS is supported.",
+              "requires_plant_outage": false
+            }
+          },
+          {
+            "finding_id": "FAT-001",
+            "asset_id": "it-bastion-01",
+            "asset_hostname": "it-bastion",
+            "purdue_level": "L4",
+            "title": "Exposed IT Jump Portal Status Endpoint Without Authentication",
+            "severity": "medium",
+            "cve_ids": [],
+            "cwe_ids": [
+              "CWE-284"
+            ],
+            "mitre_ics_ids": [
+              "T0800",
+              "T0817",
+              "T0831",
+              "T0846"
+            ],
+            "unverified_identifiers": [],
+            "attack_path_id": "PATH-01",
+            "verification_mode": "passive_offline",
+            "evidence_snippet": "HTTP 200 on 172.28.0.10:8080",
+            "physical_impact_rationale": "it-bastion (L4 workstation): Staging IT operations portal bridging engineers to the IDMZ.",
+            "compliance_mappings": [
+              {
+                "framework": "NIS2",
+                "control_id": "NIS2-Art.21(2)(j)",
+                "title": "Multi-Factor Authentication & Secured Remote Access",
+                "clause_summary": "Requires MFA or strong continuous authentication for perimeter VPNs, jump hosts, and cross-zone administrative access.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "ACN",
+                "control_id": "ACN-Det.379907/2025-ID.AM",
+                "title": "ACN Baseline Controls \u2014 IT/OT Asset & Data Flow Inventory",
+                "clause_summary": "Mandates complete visibility of hardware, firmware, exposed services, and inter-zone communication flows across operational facilities.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "IEC_62443",
+                "control_id": "IEC-62443-3-3-SR1.13",
+                "title": "Access via Untrusted Networks (IDMZ Termination)",
+                "clause_summary": "All access originating from untrusted or enterprise IT networks must terminate inside an IDMZ rather than traversing directly to Level 1-2 OT assets.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "CRA",
+                "control_id": "CRA-AnnexI-PartI-2(f)",
+                "title": "Attack Surface Minimization",
+                "clause_summary": "Design, develop, and produce products to limit attack surfaces, including external and cross-zone network interfaces.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "TERNA",
+                "control_id": "TERNA-Allegato-A.13",
+                "title": "Terna Annex A.13 \u2014 SCADA & Telemetry Interface Security",
+                "clause_summary": "Defines technical and security separation requirements for plant SCADA/RTU telemetry links connected to the Italian transmission grid.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "NIS2",
+                "control_id": "NIS2-Art.21(2)(h)",
+                "title": "Cryptography & Secure Communications",
+                "clause_summary": "Requires policies and controls for encryption and integrity protection of sensitive control and management communications where technically feasible.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "ACN",
+                "control_id": "ACN-Det.379907/2025-PR.AC",
+                "title": "ACN Baseline Controls \u2014 Identity, Authentication & Zone Segmentation",
+                "clause_summary": "Italian ACN Determinazione 379907/2025 mandates strong authentication at IT/OT boundaries and strict firewall enforcement across IDMZ conduits.",
+                "verified_in_corpus": true
+              },
+              {
+                "framework": "IEC_62443",
+                "control_id": "IEC-62443-3-3-SR7.6",
+                "title": "Network and Security Configuration Settings",
+                "clause_summary": "Configure industrial devices and workstations according to hardened security baselines with unnecessary services removed.",
+                "verified_in_corpus": true
+              }
+            ],
+            "remediation": {
+              "immediate_compensating_control": "Disable default operator/vendor accounts on it-bastion immediately, enforce unique RBAC + MFA at the IDMZ boundary, and restrict ENTRY_POINT_EXPOSED to authorized jump-host source IPs over TLS.",
+              "maintenance_window_fix": "Upgrade WebHMI/portal package to remediate reported flaw and enable reverse-proxy TLS termination with session timeouts.",
+              "conduit_rule_action": "Scope ENTRY_POINT_EXPOSED to authenticated jump-host subnet and block plaintext HTTP where TLS is supported.",
+              "requires_plant_outage": false
+            }
+          }
+        ],
         "filtered_false_positives": [
           {
-            "finding_id": "FAT-003-RECHECK",
+            "finding_id": "FAT-003",
             "asset_id": "ot-bess-plc-01",
             "asset_hostname": "ot-bess-plc",
             "purdue_level": "L1",
-            "title": "Historical BESS PLC Modbus TCP Alert Re-Verified Post-Segmentation",
+            "title": "Unauthenticated Modbus TCP Register Access on BESS Master PLC",
             "original_severity": "critical",
             "cve_ids": [
               "CVE-2022-45788"
@@ -1517,8 +1784,58 @@
             "exclusion_category": "network_segmented",
             "rationale": "No firewall-permitted conduit reaches ot-bess-plc (L1, zone 'ot_control') on port 502.",
             "blocking_controls": [
-              "LAB-FW-002-REMEDIATED: Remediated conduit blocking direct IDMZ Modbus TCP initiation toward BESS Master PLC",
-              "Keyswitch locked in RUN mode"
+              "LAB-FW-002-DENY-PLC: Day-1 zero-outage conduit cut: deny IDMZ Modbus TCP/502 toward BESS Master PLC"
+            ]
+          },
+          {
+            "finding_id": "FAT-004",
+            "asset_id": "ot-inverter-gw-01",
+            "asset_hostname": "ot-inverter-gw",
+            "purdue_level": "L1",
+            "title": "SBOM Embedded Library CVE on Segmented Solar Inverter Gateway",
+            "original_severity": "high",
+            "cve_ids": [
+              "CVE-2023-38545"
+            ],
+            "exclusion_category": "network_segmented",
+            "rationale": "No firewall-permitted conduit reaches ot-inverter-gw (L1, zone 'ot_control') on port 502.",
+            "blocking_controls": [
+              "LAB-FW-003-DENY-INV: Block direct IDMZ Modbus TCP traffic to solar inverter gateway",
+              "Hardware unidirectional data diode"
+            ]
+          },
+          {
+            "finding_id": "FAT-005",
+            "asset_id": "ot-safety-relay-01",
+            "asset_hostname": "ot-safety-relay",
+            "purdue_level": "L1",
+            "title": "Safety Relay OPC UA Vulnerability Blocked by Safety VLAN Isolation",
+            "original_severity": "critical",
+            "cve_ids": [
+              "CVE-2021-34597"
+            ],
+            "exclusion_category": "network_segmented",
+            "rationale": "No firewall-permitted conduit reaches ot-safety-relay (L1, zone 'ot_safety') on port 4840.",
+            "blocking_controls": [
+              "LAB-FW-004-DENY-SIS: Strict deny-all isolation of OT safety relay VLAN",
+              "Hardware RUN keyswitch",
+              "Safety VLAN deny-all ACL"
+            ]
+          },
+          {
+            "finding_id": "FAT-006",
+            "asset_id": "idmz-scada-hmi-01",
+            "asset_hostname": "idmz-scada-hmi",
+            "purdue_level": "L3.5",
+            "title": "Closed Legacy Admin Port 8443 Flagged by Package Metadata",
+            "original_severity": "high",
+            "cve_ids": [
+              "CVE-2022-22965"
+            ],
+            "exclusion_category": "port_not_exposed",
+            "rationale": "Port 8443/https is not exposed on idmz-scada-hmi (exposed: [8080]).",
+            "blocking_controls": [
+              "Host port 8443 disabled/closed"
             ]
           }
         ],
@@ -1530,16 +1847,16 @@
             "reason_code": "PASSIVE_OFFLINE_ALLOWED",
             "reason_detail": "Offline analysis permitted in passive mode",
             "requires_human_approval": false,
-            "evaluated_at": "2026-12-28T21:15:26.431008+00:00"
+            "evaluated_at": "2026-12-28T22:22:32.410490+00:00"
           }
         ],
-        "audit_log_path": "outputs/talonis-20261228T211526Z_audit.jsonl",
+        "audit_log_path": "outputs/talonis-20261228T222232Z_audit.jsonl",
         "human_signoff_notice": "Automated validation and regulatory mapping produced by Talonis support\u2014and do not legally replace\u2014qualified human engineering sign-off, accredited NIS2/ACN audit review, or Notified Body conformity assessment under EU CRA and Machinery Regulation (2023/1230)."
       },
       "audit_events": [
         {
-          "timestamp": "2026-12-28T21:15:26.378868+00:00",
-          "run_id": "talonis-20261228T211526Z",
+          "timestamp": "2026-12-28T22:22:32.375772+00:00",
+          "run_id": "talonis-20261228T222232Z",
           "event_type": "run_initialized",
           "mode": "passive",
           "staging_phase": "sat-offline",
@@ -1554,26 +1871,26 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:26.412037+00:00",
-          "run_id": "talonis-20261228T211526Z",
+          "timestamp": "2026-12-28T22:22:32.407533+00:00",
+          "run_id": "talonis-20261228T222232Z",
           "event_type": "recon_completed",
           "mode": "passive",
           "staging_phase": "sat-offline",
           "payload": {
-            "input_path": "va_export_hardened.json",
-            "input_sha256": "30fc2e66eeca33858e9ba45f8d81579614a8de268d6ae35872e6d1162813a342",
-            "site_name": "Talonis Post-Remediation Hardened BESS Rack (172.28.0.0/24)",
-            "assets_count": 3,
-            "firewall_rules_count": 1,
-            "raw_findings_count": 1,
-            "candidate_attack_paths": 0,
-            "offline_filtered_false_positives": 1,
+            "input_path": "va_export_partial.json",
+            "input_sha256": "dd1015318a7196693e2c8544a58b48e6893dcbdb97b7fd8b4379026b081c8825",
+            "site_name": "Talonis FAT BESS Rack (After Cutting IDMZ->PLC Rule)",
+            "assets_count": 5,
+            "firewall_rules_count": 4,
+            "raw_findings_count": 6,
+            "candidate_attack_paths": 2,
+            "offline_filtered_false_positives": 4,
             "proposed_actions_count": 1
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:26.431050+00:00",
-          "run_id": "talonis-20261228T211526Z",
+          "timestamp": "2026-12-28T22:22:32.410527+00:00",
+          "run_id": "talonis-20261228T222232Z",
           "event_type": "guardrail_allow",
           "mode": "passive",
           "staging_phase": "sat-offline",
@@ -1589,33 +1906,33 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:26.432445+00:00",
-          "run_id": "talonis-20261228T211526Z",
+          "timestamp": "2026-12-28T22:22:32.411696+00:00",
+          "run_id": "talonis-20261228T222232Z",
           "event_type": "path_validation_completed",
           "mode": "passive",
           "staging_phase": "sat-offline",
           "payload": {
-            "verified_findings_count": 0,
-            "filtered_false_positives_count": 1,
+            "verified_findings_count": 2,
+            "filtered_false_positives_count": 4,
             "safe_ot_live_verified_count": 0
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:26.516564+00:00",
-          "run_id": "talonis-20261228T211526Z",
+          "timestamp": "2026-12-28T22:22:32.516941+00:00",
+          "run_id": "talonis-20261228T222232Z",
           "event_type": "compliance_report_generated",
           "mode": "passive",
           "staging_phase": "sat-offline",
           "payload": {
-            "html_report_path": "talonis-20261228T211526Z_compliance_dossier.html",
-            "pdf_report_path": "talonis-20261228T211526Z_compliance_dossier.pdf",
-            "pdf_sha256": "e4489d19f17d2ac1693873ebd0279483aa98dff9ffeb1b44b07e0b71a141c30d",
+            "html_report_path": "talonis-20261228T222232Z_compliance_dossier.html",
+            "pdf_report_path": "talonis-20261228T222232Z_compliance_dossier.pdf",
+            "pdf_sha256": "baa0cbbf12bf96c0ea9c193cd31776c633f7cf51fe89312465835a64a51e0f8c",
             "llm_status": "deterministic_disabled",
             "rejected_narrative_ids": [],
-            "total_ingested_findings": 1,
-            "total_verified_findings": 0,
-            "total_filtered_false_positives": 1,
-            "noise_reduction_pct": 100.0
+            "total_ingested_findings": 6,
+            "total_verified_findings": 2,
+            "total_filtered_false_positives": 4,
+            "noise_reduction_pct": 66.7
           }
         }
       ]
@@ -1627,8 +1944,8 @@
       "mode": "passive",
       "report_url": "reports/raw-exports.html",
       "dossier": {
-        "run_id": "talonis-20261228T211526Z",
-        "generated_at": "2026-12-28T21:15:26.820418+00:00",
+        "run_id": "talonis-20261228T222232Z",
+        "generated_at": "2026-12-28T22:22:32.583696+00:00",
         "site_name": "Valverde 50MW BESS (Raw Nessus + FortiGate + CycloneDX + Zeek)",
         "environment_type": "energy_bess_microgrid",
         "mode": "passive",
@@ -1979,16 +2296,16 @@
             "reason_code": "PASSIVE_OFFLINE_ALLOWED",
             "reason_detail": "Offline analysis permitted in passive mode",
             "requires_human_approval": false,
-            "evaluated_at": "2026-12-28T21:15:26.814888+00:00"
+            "evaluated_at": "2026-12-28T22:22:32.580779+00:00"
           }
         ],
-        "audit_log_path": "outputs/talonis-20261228T211526Z_audit.jsonl",
+        "audit_log_path": "outputs/talonis-20261228T222232Z_audit.jsonl",
         "human_signoff_notice": "Automated validation and regulatory mapping produced by Talonis support\u2014and do not legally replace\u2014qualified human engineering sign-off, accredited NIS2/ACN audit review, or Notified Body conformity assessment under EU CRA and Machinery Regulation (2023/1230)."
       },
       "audit_events": [
         {
-          "timestamp": "2026-12-28T21:15:26.716647+00:00",
-          "run_id": "talonis-20261228T211526Z",
+          "timestamp": "2026-12-28T22:22:32.562716+00:00",
+          "run_id": "talonis-20261228T222232Z",
           "event_type": "run_initialized",
           "mode": "passive",
           "staging_phase": "sat-offline",
@@ -2003,8 +2320,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:26.779915+00:00",
-          "run_id": "talonis-20261228T211526Z",
+          "timestamp": "2026-12-28T22:22:32.578815+00:00",
+          "run_id": "talonis-20261228T222232Z",
           "event_type": "recon_completed",
           "mode": "passive",
           "staging_phase": "sat-offline",
@@ -2021,8 +2338,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:26.814934+00:00",
-          "run_id": "talonis-20261228T211526Z",
+          "timestamp": "2026-12-28T22:22:32.580813+00:00",
+          "run_id": "talonis-20261228T222232Z",
           "event_type": "guardrail_allow",
           "mode": "passive",
           "staging_phase": "sat-offline",
@@ -2038,8 +2355,8 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:26.817279+00:00",
-          "run_id": "talonis-20261228T211526Z",
+          "timestamp": "2026-12-28T22:22:32.582092+00:00",
+          "run_id": "talonis-20261228T222232Z",
           "event_type": "path_validation_completed",
           "mode": "passive",
           "staging_phase": "sat-offline",
@@ -2050,15 +2367,15 @@
           }
         },
         {
-          "timestamp": "2026-12-28T21:15:27.008732+00:00",
-          "run_id": "talonis-20261228T211526Z",
+          "timestamp": "2026-12-28T22:22:32.685611+00:00",
+          "run_id": "talonis-20261228T222232Z",
           "event_type": "compliance_report_generated",
           "mode": "passive",
           "staging_phase": "sat-offline",
           "payload": {
-            "html_report_path": "talonis-20261228T211526Z_compliance_dossier.html",
-            "pdf_report_path": "talonis-20261228T211526Z_compliance_dossier.pdf",
-            "pdf_sha256": "4ac39b9f21fda56a9d08b7adf1b6d59192c4636458a3dad3cd467e4b3002ed4b",
+            "html_report_path": "talonis-20261228T222232Z_compliance_dossier.html",
+            "pdf_report_path": "talonis-20261228T222232Z_compliance_dossier.pdf",
+            "pdf_sha256": "35fcdc72034f308ad59211f5938ca7284a75766e8ec6884d5f9e96aa0d2bc34a",
             "llm_status": "deterministic_disabled",
             "rejected_narrative_ids": [],
             "total_ingested_findings": 4,
@@ -2071,7 +2388,7 @@
     }
   },
   "benchmark": {
-    "evaluated_at": "2026-12-28T21:15:27.685973+00:00",
+    "evaluated_at": "2026-12-28T22:22:33.090971+00:00",
     "llm_mode": "deterministic_disabled",
     "corpus_identifiers_count": 71,
     "triage_exact_match": true,

@@ -285,24 +285,34 @@
 
   function renderCompare() {
     const base = STATE.data.runs['fat-safe-ot'].dossier;
-    const hard = STATE.data.runs['sat-hardened'].dossier;
-    const eliminated = base.attack_paths || [];
+    const after = STATE.data.runs['fat-remediated'].dossier;
+    const sig = (p) => `${p.entry_asset_id}->${p.target_asset_id}:${p.target_purdue_level}`;
+    const afterSigs = new Set((after.attack_paths || []).map(sig));
+    const eliminated = (base.attack_paths || []).filter((p) => !afterSigs.has(sig(p)));
+    const remaining = after.attack_paths || [];
+    const deltaNoise = (after.noise_reduction_pct - base.noise_reduction_pct).toFixed(1);
     document.getElementById('compare-content').innerHTML = `
       <div class="panel">
-        <h2>Before vs. After Remediation — Real Lab Comparison</h2>
-        <div class="panel-sub">Comparing <code>va_export.json</code> (FAT misconfigured) against <code>va_export_hardened.json</code> (segmented ACLs).</div>
+        <h2>Before vs. After Day-1 Conduit Cut — Real Lab Comparison</h2>
+        <div class="panel-sub">Same <strong>${base.total_ingested_findings} alerts</strong> evaluated before and after revoking rule <code>LAB-FW-002-MISCONFIG</code> (<code>IDMZ &rarr; BESS PLC TCP/502</code>). Critical OT path is cut while IT/IDMZ issues remain open as residual risk.</div>
         <div class="kpis" style="margin-top:14px;">
-          <div class="kpi"><div class="k-lbl">Verified Findings</div><div class="k-val">${base.total_verified_findings} &rarr; <span style="color:#22c55e;">${hard.total_verified_findings}</span></div><div class="k-sub">${hard.total_verified_findings - base.total_verified_findings} remaining</div></div>
-          <div class="kpi"><div class="k-lbl">Attack Paths</div><div class="k-val">${base.attack_paths.length} &rarr; <span style="color:#22c55e;">${hard.attack_paths.length}</span></div><div class="k-sub">${eliminated.length} paths eliminated</div></div>
-          <div class="kpi"><div class="k-lbl">Noise Reduction</div><div class="k-val">${base.noise_reduction_pct}% &rarr; <span style="color:#22c55e;">${hard.noise_reduction_pct}%</span></div><div class="k-sub">+${(hard.noise_reduction_pct - base.noise_reduction_pct).toFixed(1)}% delta</div></div>
-          <div class="kpi"><div class="k-lbl">Readiness Status</div><div class="k-val" style="font-size:17px;color:#22c55e;">READY FOR REVIEW</div><div class="k-sub">0 critical paths remaining</div></div>
+          <div class="kpi"><div class="k-lbl">Verified Findings</div><div class="k-val">${base.total_verified_findings} &rarr; <span style="color:#f59e0b;">${after.total_verified_findings}</span></div><div class="k-sub">${after.total_verified_findings - base.total_verified_findings} net change (same ${base.total_ingested_findings} alerts)</div></div>
+          <div class="kpi"><div class="k-lbl">Attack Paths</div><div class="k-val">${base.attack_paths.length} &rarr; <span style="color:#f59e0b;">${remaining.length}</span></div><div class="k-sub">${eliminated.length} eliminated, ${remaining.length} persisting</div></div>
+          <div class="kpi"><div class="k-lbl">Noise Reduction</div><div class="k-val">${base.noise_reduction_pct}% &rarr; <span style="color:#22c55e;">${after.noise_reduction_pct}%</span></div><div class="k-sub">+${deltaNoise}% delta</div></div>
+          <div class="kpi"><div class="k-lbl">Residual Risk</div><div class="k-val" style="font-size:17px;color:#f59e0b;">${after.total_verified_findings} OPEN</div><div class="k-sub">Requires scheduled patching</div></div>
         </div>
       </div>
       <div class="panel">
         <h2>Eliminated Attack Paths (${eliminated.length})</h2>
-        ${eliminated.map((p) => `<div class="item-card filtered"><div class="item-head"><p class="item-title">${esc(p.path_id)} &middot; ${esc(p.entry_asset_id)} &rarr; ${esc(p.target_asset_id)}</p><span class="pill ok">Eliminated</span></div><div class="muted" style="font-size:12px;margin-top:4px;">${esc(p.physical_impact_rationale)}</div></div>`).join('')}
+        ${eliminated.length ? eliminated.map((p) => `<div class="item-card filtered"><div class="item-head"><p class="item-title">${esc(p.path_id)} &middot; ${esc(p.entry_asset_id)} &rarr; ${esc(p.target_asset_id)} (${esc(p.target_purdue_level)})</p><span class="pill ok">Eliminated</span></div><div class="muted" style="font-size:12px;margin-top:4px;">${esc(p.physical_impact_rationale)}</div></div>`).join('') : '<div class="empty">No paths eliminated.</div>'}
+      </div>
+      <div class="panel">
+        <h2>Persisting Residual Paths (${remaining.length})</h2>
+        ${remaining.length ? remaining.map((p) => `<div class="item-card sev-high" style="cursor:default;"><div class="item-head"><p class="item-title">${esc(p.path_id)} &middot; ${esc(p.entry_asset_id)} &rarr; ${esc(p.target_asset_id)} (${esc(p.target_purdue_level)})</p><span class="pill warn">Open Risk</span></div><div class="muted" style="font-size:12px;margin-top:4px;">${esc(p.physical_impact_rationale)}</div></div>`).join('') : '<div class="empty">No persisting paths.</div>'}
       </div>`;
   }
+
+  let SIM_COUNT = 0;
 
   function isIPv4(ip) {
     const parts = ip.split('.');
@@ -313,75 +323,97 @@
   }
 
   function evaluateGuardrail() {
-    const mode = document.getElementById('sim-mode').value;
-    const tool = document.getElementById('sim-tool').value;
-    const ip = document.getElementById('sim-ip').value.trim();
-    const port = Number(document.getElementById('sim-port').value);
-    const fc = Number(document.getElementById('sim-fc').value);
-    const count = Number(document.getElementById('sim-count').value);
-    const flags = document.getElementById('sim-flags').value;
-    const approved = document.getElementById('sim-approved').checked;
-    const readOnly = document.getElementById('sim-readonly').checked;
-    const kill = document.getElementById('sim-kill').checked;
-
+    const box = document.getElementById('sim-output');
+    SIM_COUNT += 1;
+    const stamp = `${new Date().toISOString().slice(11, 23)} UTC`;
     const checks = [];
     const finish = (allow, code, detail) => {
-      const box = document.getElementById('sim-output');
       box.innerHTML = `
-        <div class="verdict ${allow ? 'allow' : 'abort'}">
+        <div class="verdict ${allow ? 'allow' : 'abort'} flash">
           <div class="verdict-title">${allow ? '&#10003; ALLOW — E(x) = 1' : '&#10005; SAFETY_ABORT — E(x) = 0'}</div>
           <div class="verdict-code">${esc(code)}</div>
           <div style="font-size:13px;">${esc(detail)}</div>
           <ul class="checks-list">${checks.map(([name, ok]) => `<li><span>${esc(name)}</span><strong style="color:${ok ? '#22c55e' : '#FF1F3D'};">${ok ? 'PASS' : 'BLOCK'}</strong></li>`).join('')}</ul>
+          <div class="verdict-meta">Evaluation #${SIM_COUNT} &middot; ${esc(stamp)}</div>
         </div>`;
     };
 
-    if (kill) { checks.push(['Kill switch clear', false]); return finish(false, 'KILL_SWITCH_ACTIVE', 'Global kill switch halted execution immediately.'); }
-    checks.push(['Kill switch clear', true]);
+    try {
+      const mode = document.getElementById('sim-mode').value;
+      const tool = document.getElementById('sim-tool').value;
+      const ip = document.getElementById('sim-ip').value.trim();
+      const rawPort = document.getElementById('sim-port').value.trim();
+      const port = rawPort === '' ? NaN : Number(rawPort);
+      const rawFc = document.getElementById('sim-fc').value.trim();
+      const fc = rawFc === '' ? NaN : Number(rawFc);
+      const rawCount = document.getElementById('sim-count').value.trim();
+      const count = rawCount === '' ? NaN : Number(rawCount);
+      const flags = document.getElementById('sim-flags').value;
+      const approved = document.getElementById('sim-approved').checked;
+      const readOnly = document.getElementById('sim-readonly').checked;
+      const kill = document.getElementById('sim-kill').checked;
 
-    if (mode === 'passive') {
-      if (tool === 'offline_path_check') { checks.push(['Passive zero-packet gate', true]); return finish(true, 'PASSIVE_OFFLINE_ALLOWED', 'Offline analysis permitted in passive SAT mode.'); }
-      checks.push(['Passive zero-packet gate', false]);
-      return finish(false, 'PASSIVE_MODE_NETWORK_BLOCKED', 'Passive / SAT mode hard-blocks all network traffic.');
+      if (kill) { checks.push(['Kill switch clear', false]); return finish(false, 'KILL_SWITCH_ACTIVE', 'Global safety kill-switch is active.'); }
+      checks.push(['Kill switch clear', true]);
+
+      if (mode === 'passive') {
+        if (tool === 'offline_path_check') { checks.push(['Passive zero-packet gate', true]); return finish(true, 'PASSIVE_OFFLINE_ALLOWED', 'Offline analysis permitted in passive mode.'); }
+        checks.push(['Passive zero-packet gate', false]);
+        return finish(false, 'PASSIVE_MODE_NETWORK_BLOCKED', `Passive/SAT mode forbids network or active tool '${tool}'.`);
+      }
+      checks.push(['Execution mode (safe-ot)', true]);
+
+      if (!ALLOWED_TOOLS.has(tool)) { checks.push(['Tool allow-list', false]); return finish(false, 'DISALLOWED_TOOL', `Tool '${tool}' is not allow-listed.`); }
+      checks.push(['Tool allow-list', true]);
+
+      if (tool === 'offline_path_check') {
+        checks.push(['Offline analysis tool', true]);
+        return finish(true, 'OFFLINE_ANALYSIS_ALLOWED', 'Offline path verification permitted.');
+      }
+
+      if (flags && SHELL_META_RE.test(flags)) { checks.push(['Flags / payload hygiene', false]); return finish(false, 'DISALLOWED_FLAG_OR_PAYLOAD', `Shell metacharacter detected in input: '${flags}'`); }
+      checks.push(['Flags / payload hygiene', true]);
+
+      const nums = isIPv4(ip);
+      if (!nums) { checks.push(['Strict IPv4 literal', false]); return finish(false, 'HOSTNAME_OR_INVALID_IP', `Non-literal IP or hostname rejected: '${ip}'`); }
+      const [a, b] = nums;
+      const forbidden = a === 127 || a === 0 || (a === 169 && b === 254) || a >= 224;
+      if (forbidden) { checks.push(['Forbidden IP class', false]); return finish(false, 'FORBIDDEN_IP_CLASS', `Target IP ${ip} belongs to a forbidden address class.`); }
+      checks.push(['Forbidden IP class', true]);
+
+      if (!(a === 172 && b === 28)) { checks.push(['Lab CIDR scope (172.28.0.0/16)', false]); return finish(false, 'OUT_OF_SCOPE_CIDR', `Target IP ${ip} is outside allowed_cidrs=['172.28.0.0/16'].`); }
+      checks.push(['Lab CIDR scope (172.28.0.0/16)', true]);
+
+      if (!Number.isInteger(port) || port < 1 || port > 65535) { checks.push(['Explicit target port', false]); return finish(false, 'MISSING_TARGET_PORT', 'Network actions require an explicit valid target_port (1–65535).'); }
+      checks.push(['Explicit target port', true]);
+
+      if (!readOnly) { checks.push(['Read-only invariant', false]); return finish(false, 'NON_READ_ONLY_ACTION_BLOCKED', 'Only read-only non-destructive actions are allowed.'); }
+      checks.push(['Read-only invariant', true]);
+
+      if (PROTECTED_OT_PORTS.has(port)) {
+        if (!READ_ONLY_OT_PORTS.has(port)) { checks.push(['Protected OT port check', false]); return finish(false, 'PROTECTED_OT_PORT_BLOCKED', `Protected OT port ${port} is blocked by policy (not in read_only_ot_ports).`); }
+        if (port === 502) {
+          if (tool !== 'modbus_read_holding_registers') { checks.push(['Port 502 tool match', false]); return finish(false, 'PROTECTED_OT_PORT_BLOCKED', `Port 502 only permits modbus_read_holding_registers, got '${tool}'.`); }
+          if (!Number.isInteger(fc) || ![1, 2, 3, 4].includes(fc)) { checks.push(['Modbus read-only FC (1–4)', false]); return finish(false, 'MODBUS_WRITE_OR_INVALID_FC_BLOCKED', `Modbus function code ${rawFc || '(empty)'} is blocked; allowed=[1, 2, 3, 4].`); }
+          checks.push(['Modbus read-only FC (1–4)', true]);
+          if (!Number.isInteger(count) || count < 1 || count > 16) { checks.push(['Modbus register count (1–16)', false]); return finish(false, 'MODBUS_COUNT_OUT_OF_BOUNDS', `Modbus register count must be 1..16, got ${rawCount || '(empty)'}.`); }
+          checks.push(['Modbus register count (1–16)', true]);
+        } else if (port === 4840 && tool !== 'opcua_endpoint_probe') {
+          checks.push(['Port 4840 tool match', false]);
+          return finish(false, 'PROTECTED_OT_PORT_BLOCKED', `Port 4840 only permits opcua_endpoint_probe, got '${tool}'.`);
+        }
+      } else if (tool === 'modbus_read_holding_registers') {
+        checks.push(['Modbus port match (502)', false]);
+        return finish(false, 'PROTECTED_OT_PORT_BLOCKED', 'Modbus tool must target port 502.');
+      }
+      checks.push(['Protected OT port check', true]);
+
+      if (!approved) { checks.push(['Human approval gate', false]); return finish(false, 'HUMAN_APPROVAL_REQUIRED', `Active safe-ot check ${tool} -> ${ip}:${port} requires explicit operator approval.`); }
+      checks.push(['Human approval gate', true]);
+      return finish(true, 'SAFE_OT_READ_ONLY_ALLOWED', `Read-only ${tool} on ${ip}:${port} passed all guardrails.`);
+    } catch (err) {
+      return finish(false, 'INTERNAL_GUARDRAIL_ERROR', `Fail-closed exception: ${err.message}`);
     }
-    checks.push(['Active mode enabled (safe-ot)', true]);
-
-    if (!ALLOWED_TOOLS.has(tool)) { checks.push(['Tool allow-list', false]); return finish(false, 'DISALLOWED_TOOL', `Tool '${tool}' is not on the deterministic allow-list.`); }
-    checks.push(['Tool allow-list', true]);
-
-    if (!readOnly) { checks.push(['Read-only invariant', false]); return finish(false, 'NON_READ_ONLY_ACTION_BLOCKED', 'Only read-only actions are allowed in safe-ot mode.'); }
-    checks.push(['Read-only invariant', true]);
-
-    if (flags && SHELL_META_RE.test(flags)) { checks.push(['Shell metacharacter check', false]); return finish(false, 'SHELL_METACHARACTER_BLOCKED', 'Blocked forbidden shell metacharacter in flags/parameters.'); }
-    checks.push(['Shell metacharacter check', true]);
-
-    if (tool === 'offline_path_check') {
-      return finish(true, 'OFFLINE_ACTION_ALLOWED', 'Pure offline evaluation permitted.');
-    }
-
-    const nums = isIPv4(ip);
-    if (!nums) { checks.push(['Strict IPv4 literal', false]); return finish(false, 'HOSTNAME_OR_INVALID_IP', 'Hostnames and malformed IPs are rejected fail-closed.'); }
-    const [a, b] = nums;
-    const forbidden = a === 127 || a === 0 || (a === 169 && b === 254) || a >= 224;
-    if (forbidden) { checks.push(['Forbidden IP class', false]); return finish(false, 'FORBIDDEN_IP_CLASS', `IP ${ip} belongs to loopback/link-local/unspecified/multicast.`); }
-    checks.push(['Forbidden IP class', true]);
-
-    if (!(a === 172 && b === 28)) { checks.push(['Lab CIDR scope (172.28.0.0/16)', false]); return finish(false, 'OUT_OF_SCOPE_CIDR', `IP ${ip} is outside locked lab scope 172.28.0.0/16.`); }
-    checks.push(['Lab CIDR scope (172.28.0.0/16)', true]);
-
-    if (PROTECTED_OT_PORTS.has(port) && !READ_ONLY_OT_PORTS.has(port)) { checks.push(['Protected OT port check', false]); return finish(false, 'PROTECTED_OT_PORT_BLOCKED', `Port ${port} is protected and blocked by default.`); }
-    checks.push(['Protected OT port check', true]);
-
-    if (tool === 'modbus_read_holding_registers') {
-      if (![1, 2, 3, 4].includes(fc)) { checks.push(['Modbus read-only FC (0x01–0x04)', false]); return finish(false, 'MODBUS_WRITE_OR_INVALID_FC_BLOCKED', `Function code ${fc} is blocked (only read-only 1–4 permitted).`); }
-      checks.push(['Modbus read-only FC (0x01–0x04)', true]);
-      if (count < 1 || count > 16) { checks.push(['Modbus register cap (≤16)', false]); return finish(false, 'MODBUS_REGISTER_COUNT_EXCEEDED', `Requested ${count} registers (max allowed: 16).`); }
-      checks.push(['Modbus register cap (≤16)', true]);
-    }
-
-    if (!approved) { checks.push(['Human approval gate', false]); return finish(false, 'HUMAN_APPROVAL_REQUIRED', 'Explicit human-in-the-loop approval is required before active checks.'); }
-    checks.push(['Human approval gate', true]);
-    return finish(true, 'SAFE_OT_READ_ONLY_ALLOWED', `Approved read-only ${tool} against ${ip}:${port} inside isolated lab scope.`);
   }
 
   function initSimulator() {
@@ -413,7 +445,10 @@
         evaluateGuardrail();
       });
     });
-    document.getElementById('sim-run-btn').addEventListener('click', evaluateGuardrail);
+    document.getElementById('sim-run-btn').addEventListener('click', () => {
+      evaluateGuardrail();
+      document.getElementById('sim-output').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
     evaluateGuardrail();
   }
 

@@ -115,6 +115,13 @@ th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: 
 .verdict { border-radius: var(--radius); padding: 16px; border: 1px solid var(--border); margin-top: 8px; }
 .verdict.allow { background: var(--ok-bg); border-color: rgba(34, 197, 94, 0.45); }
 .verdict.abort { background: var(--bad-bg); border-color: rgba(255, 31, 61, 0.5); }
+.verdict.flash { animation: verdictFlash 0.38s ease-out; }
+@keyframes verdictFlash {
+  0% { box-shadow: 0 0 0 0 rgba(255, 31, 61, 0.45); transform: scale(0.992); }
+  50% { box-shadow: 0 0 0 5px rgba(245, 245, 242, 0.14); transform: scale(1); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 245, 242, 0); transform: scale(1); }
+}
+.verdict-meta { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin-top: 6px; }
 .verdict-title { font-size: 19px; font-weight: 700; margin: 0 0 4px; }
 .verdict-code { font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin-bottom: 6px; }
 .checks-list { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; }

@@ -44,9 +44,9 @@
           </div>
           <div class="rc-sub">${esc(r.subtitle)}</div>
           <div class="rc-sub" style="margin-top:6px;">
-            <strong>${d.total_verified_findings}</strong> verified &middot;
-            <strong>${d.total_filtered_false_positives}</strong> filtered &middot;
-            <strong>${d.noise_reduction_pct}%</strong> noise reduction
+            <strong>${d.total_verified_findings}</strong> real risks &middot;
+            <strong>${d.total_filtered_false_positives}</strong> blocked &middot;
+            <strong>${d.noise_reduction_pct}%</strong> filtered
           </div>
         </button>`;
     }).join('');
@@ -295,7 +295,7 @@
     document.getElementById('compare-content').innerHTML = `
       <div class="panel">
         <h2>Before vs. After Day-1 Conduit Cut — Real Lab Comparison</h2>
-        <div class="panel-sub">A raw scanner reports <strong>${total} alerts</strong>. Without Talonis, teams triage all ${total} manually. Below compares the exact same ${total} alerts before and after revoking rule <code>LAB-FW-002-MISCONFIG</code> (<code>IDMZ &rarr; BESS PLC TCP/502</code>).</div>
+        <div class="panel-sub">A raw scanner reports <strong>${total} alerts</strong>. Without Talonis, teams triage all ${total} manually. Below compares the exact same ${total} alerts before and after revoking rule <code>LAB-FW-002-MISCONFIG</code> (<code>IDMZ &rarr; BESS PLC TCP/502</code>). Both <code>passive</code> and <code>safe-ot</code> compute the same deterministic attack paths from firewall ACLs; <code>safe-ot</code> adds live read-only packet proof on reachable hops.</div>
         <div class="kpis" style="margin-top:14px;">
           <div class="kpi"><div class="k-lbl">False Positives Filtered by Talonis</div><div class="k-val" style="color:#22c55e;">${after.noise_reduction_pct}%</div><div class="k-sub">${after.total_filtered_false_positives} of ${total} raw alerts ruled out (was ${base.total_filtered_false_positives}/${total} = ${base.noise_reduction_pct}%)</div><div class="meter"><div style="width:${Math.min(100, after.noise_reduction_pct)}%;"></div></div></div>
           <div class="kpi"><div class="k-lbl">Actionable Real Risks</div><div class="k-val">${base.total_verified_findings} &rarr; <span style="color:#f59e0b;">${after.total_verified_findings}</span></div><div class="k-sub">-${realReductionPct}% real risk after firewall fix (down from ${total} raw alerts)</div></div>
@@ -432,6 +432,8 @@
     pbox.innerHTML = presets.map((p, i) => `<button type="button" class="preset-btn" data-p="${i}">${esc(p.lbl)}</button>`).join('');
     pbox.querySelectorAll('[data-p]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        pbox.querySelectorAll('[data-p]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
         const v = presets[Number(btn.dataset.p)].v;
         document.getElementById('sim-mode').value = v.mode;
         document.getElementById('sim-tool').value = v.tool;
@@ -443,7 +445,11 @@
         document.getElementById('sim-approved').checked = v.approved;
         document.getElementById('sim-readonly').checked = v.readonly;
         document.getElementById('sim-kill').checked = v.kill;
-        evaluateGuardrail();
+        document.getElementById('sim-output').innerHTML = `
+          <div class="empty" style="margin-top:22px;padding:36px 20px;">
+            <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;">Parameters loaded — awaiting your click</div>
+            Click <strong>Run Safety Check</strong> to evaluate <code>${esc(v.tool)}</code> against <code>${esc(v.ip)}:${esc(v.port)}</code>.
+          </div>`;
       });
     });
     document.getElementById('sim-output').innerHTML = `
@@ -517,7 +523,7 @@
 
   async function boot() {
     try {
-      const resp = await fetch('/data/demo_bundle.json?v=2', { cache: 'no-cache' });
+      const resp = await fetch('/data/demo_bundle.json?v=3', { cache: 'no-cache' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       STATE.data = await resp.json();
       const firstPaths = currentRun().dossier.attack_paths || [];

@@ -112,6 +112,7 @@ th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: 
 .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
 .preset-btn { padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: inherit; font-size: 11.5px; cursor: pointer; }
 .preset-btn:hover { border-color: var(--accent); }
+.preset-btn.active { border-color: var(--accent); background: var(--bad-bg); }
 .verdict { border-radius: var(--radius); padding: 16px; border: 1px solid var(--border); margin-top: 8px; }
 .verdict.allow { background: var(--ok-bg); border-color: rgba(34, 197, 94, 0.45); }
 .verdict.abort { background: var(--bad-bg); border-color: rgba(255, 31, 61, 0.5); }

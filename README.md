@@ -2,7 +2,7 @@
 
 Static, zero-install interactive preview served via GitHub Pages at [demo.talonis.org](https://demo.talonis.org).
 
-All dossiers, attack paths, compliance reports, and benchmark metrics in `data/demo_bundle.json` and `reports/` are real pre-computed outputs generated from the open-source course MVP (`v0.1-course-mvp` on [`Talonis-EU/project`](https://github.com/Talonis-EU/project/tree/release/course-mvp)) using synthetic BESS lab data. No network packets leave the visitor's browser.
+All dossiers, attack paths, compliance reports, and benchmark metrics in `data/demo_bundle.json` and `reports/` are real pre-computed outputs generated from the Talonis MVP (`v0.1-course-mvp`) using synthetic BESS lab data. No network packets leave the visitor's browser.
 
 ## What You Can Explore
 - **Dossier Explorer:** Switch across 4 real runs (passive SAT, isolated FAT safe-ot, post-remediation hardened, multi-tool raw exports), click attack paths on the Purdue SVG graph, inspect Track A/B remediation & filtered false positives, view the audit log, and open the full standalone HTML dossiers.

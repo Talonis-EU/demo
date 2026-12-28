@@ -290,15 +290,16 @@
     const afterSigs = new Set((after.attack_paths || []).map(sig));
     const eliminated = (base.attack_paths || []).filter((p) => !afterSigs.has(sig(p)));
     const remaining = after.attack_paths || [];
-    const deltaNoise = (after.noise_reduction_pct - base.noise_reduction_pct).toFixed(1);
+    const total = base.total_ingested_findings;
+    const realReductionPct = Math.round(((base.total_verified_findings - after.total_verified_findings) / Math.max(1, base.total_verified_findings)) * 100);
     document.getElementById('compare-content').innerHTML = `
       <div class="panel">
         <h2>Before vs. After Day-1 Conduit Cut — Real Lab Comparison</h2>
-        <div class="panel-sub">Same <strong>${base.total_ingested_findings} alerts</strong> evaluated before and after revoking rule <code>LAB-FW-002-MISCONFIG</code> (<code>IDMZ &rarr; BESS PLC TCP/502</code>). Critical OT path is cut while IT/IDMZ issues remain open as residual risk.</div>
+        <div class="panel-sub">A raw scanner reports <strong>${total} alerts</strong>. Without Talonis, teams triage all ${total} manually. Below compares the exact same ${total} alerts before and after revoking rule <code>LAB-FW-002-MISCONFIG</code> (<code>IDMZ &rarr; BESS PLC TCP/502</code>).</div>
         <div class="kpis" style="margin-top:14px;">
-          <div class="kpi"><div class="k-lbl">Verified Findings</div><div class="k-val">${base.total_verified_findings} &rarr; <span style="color:#f59e0b;">${after.total_verified_findings}</span></div><div class="k-sub">${after.total_verified_findings - base.total_verified_findings} net change (same ${base.total_ingested_findings} alerts)</div></div>
-          <div class="kpi"><div class="k-lbl">Attack Paths</div><div class="k-val">${base.attack_paths.length} &rarr; <span style="color:#f59e0b;">${remaining.length}</span></div><div class="k-sub">${eliminated.length} eliminated, ${remaining.length} persisting</div></div>
-          <div class="kpi"><div class="k-lbl">Noise Reduction</div><div class="k-val">${base.noise_reduction_pct}% &rarr; <span style="color:#22c55e;">${after.noise_reduction_pct}%</span></div><div class="k-sub">+${deltaNoise}% delta</div></div>
+          <div class="kpi"><div class="k-lbl">False Positives Filtered by Talonis</div><div class="k-val" style="color:#22c55e;">${after.noise_reduction_pct}%</div><div class="k-sub">${after.total_filtered_false_positives} of ${total} raw alerts ruled out (was ${base.total_filtered_false_positives}/${total} = ${base.noise_reduction_pct}%)</div><div class="meter"><div style="width:${Math.min(100, after.noise_reduction_pct)}%;"></div></div></div>
+          <div class="kpi"><div class="k-lbl">Actionable Real Risks</div><div class="k-val">${base.total_verified_findings} &rarr; <span style="color:#f59e0b;">${after.total_verified_findings}</span></div><div class="k-sub">-${realReductionPct}% real risk after firewall fix (down from ${total} raw alerts)</div></div>
+          <div class="kpi"><div class="k-lbl">Reachable Attack Paths</div><div class="k-val">${base.attack_paths.length} &rarr; <span style="color:#f59e0b;">${remaining.length}</span></div><div class="k-sub">${eliminated.length} critical L1 path cut, ${remaining.length} IT/IDMZ open</div></div>
           <div class="kpi"><div class="k-lbl">Residual Risk</div><div class="k-val" style="font-size:17px;color:#f59e0b;">${after.total_verified_findings} OPEN</div><div class="k-sub">Requires scheduled patching</div></div>
         </div>
       </div>
@@ -330,8 +331,8 @@
     const finish = (allow, code, detail) => {
       box.innerHTML = `
         <div class="verdict ${allow ? 'allow' : 'abort'} flash">
-          <div class="verdict-title">${allow ? '&#10003; ALLOW — E(x) = 1' : '&#10005; SAFETY_ABORT — E(x) = 0'}</div>
-          <div class="verdict-code">${esc(code)}</div>
+          <div class="verdict-title">${allow ? '&#10003; ALLOWED' : '&#10005; BLOCKED (SAFETY_ABORT)'}</div>
+          <div class="verdict-code">${esc(code)} &middot; E(x) = ${allow ? '1' : '0'}</div>
           <div style="font-size:13px;">${esc(detail)}</div>
           <ul class="checks-list">${checks.map(([name, ok]) => `<li><span>${esc(name)}</span><strong style="color:${ok ? '#22c55e' : '#FF1F3D'};">${ok ? 'PASS' : 'BLOCK'}</strong></li>`).join('')}</ul>
           <div class="verdict-meta">Evaluation #${SIM_COUNT} &middot; ${esc(stamp)}</div>
@@ -445,11 +446,15 @@
         evaluateGuardrail();
       });
     });
+    document.getElementById('sim-output').innerHTML = `
+      <div class="empty" style="margin-top:22px;padding:36px 20px;">
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;">No check executed yet</div>
+        Select a preset above or edit the parameters on the left, then click <strong>Run Safety Check</strong> to evaluate whether the action is allowed or blocked.
+      </div>`;
     document.getElementById('sim-run-btn').addEventListener('click', () => {
       evaluateGuardrail();
       document.getElementById('sim-output').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
-    evaluateGuardrail();
   }
 
   function renderCorpus(query = '') {

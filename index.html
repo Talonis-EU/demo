@@ -78,8 +78,8 @@
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h2>Deterministic Safety Guardrail Simulator — E(x) &isin; {0, 1}</h2>
-            <div class="panel-sub">Browser port of pure-Python <code>safety_guardrail.py</code>: test how passive isolation, CIDR scope, read-only Modbus, protected OT ports, approval, and kill-switch fail closed.</div>
+            <h2>Safety Guardrail Simulator — Allowed vs. Blocked Actions</h2>
+            <div class="panel-sub">Browser port of pure-Python <code>safety_guardrail.py</code>: decide deterministically (no AI) whether a proposed action is safe (<code>ALLOW</code>) or blocked before touching the network (<code>SAFETY_ABORT</code>).</div>
           </div>
         </div>
         <div class="presets" id="sim-presets"></div>
@@ -101,7 +101,7 @@
               <label style="display:inline-flex;align-items:center;gap:6px;"><input id="sim-readonly" type="checkbox" checked />Read-Only Action</label>
               <label style="display:inline-flex;align-items:center;gap:6px;"><input id="sim-kill" type="checkbox" />Kill Switch Active</label>
             </div>
-            <button type="button" class="btn-primary" id="sim-run-btn">Evaluate Guardrail E(x)</button>
+            <button type="button" class="btn-primary" id="sim-run-btn">Run Safety Check</button>
           </div>
           <div id="sim-output"></div>
         </div>

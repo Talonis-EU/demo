@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Talonis MVP — Interactive Browser Demo</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <a href="https://talonis.org/" aria-label="Talonis home"><img src="assets/logo.svg" alt="Talonis" /></a>
+        <a href="https://talonis.org/" aria-label="Talonis home"><img src="/assets/logo.svg" alt="Talonis" /></a>
         <span class="badge-demo">Interactive Static Demo</span>
       </div>
       <nav class="nav-tabs" aria-label="Demo sections">
-        <button type="button" class="nav-tab active" data-tab="explorer">Dossier Explorer</button>
-        <button type="button" class="nav-tab" data-tab="compare">Before / After</button>
-        <button type="button" class="nav-tab" data-tab="guardrail">Guardrail Simulator</button>
-        <button type="button" class="nav-tab" data-tab="corpus">Benchmark &amp; Corpus</button>
+        <a class="nav-tab active" data-tab="explorer" href="/">Dossier Explorer</a>
+        <a class="nav-tab" data-tab="compare" href="/compare/">Before / After</a>
+        <a class="nav-tab" data-tab="guardrail" href="/guardrail/">Guardrail Simulator</a>
+        <a class="nav-tab" data-tab="corpus" href="/corpus/">Benchmark &amp; Corpus</a>
       </nav>
       <div class="top-links">
         <a class="btn-ghost" href="https://talonis.org/">talonis.org</a>
@@ -128,6 +128,6 @@
     <span>Static preview only &middot; Synthetic BESS lab dataset</span>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="/app.js?v=2"></script>
 </body>
 </html>

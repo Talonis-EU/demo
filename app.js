@@ -72,7 +72,7 @@
   function renderGraph(run) {
     const d = run.dossier;
     document.getElementById('graph-title').textContent = `Purdue Attack-Path Graph — ${d.site_name}`;
-    document.getElementById('open-report-link').href = run.report_url;
+    document.getElementById('open-report-link').href = `/${run.report_url}`;
     const container = document.getElementById('graph-container');
     const paths = d.attack_paths || [];
     const roster = new Map();
@@ -471,14 +471,40 @@
       : '<div class="empty">No matching corpus identifiers.</div>';
   }
 
+  const TAB_ROUTES = {
+    explorer: { path: '/', title: 'Talonis MVP — Dossier Explorer' },
+    compare: { path: '/compare/', title: 'Talonis MVP — Before / After Comparison' },
+    guardrail: { path: '/guardrail/', title: 'Talonis MVP — Safety Guardrail Simulator' },
+    corpus: { path: '/corpus/', title: 'Talonis MVP — Benchmark & Compliance Corpus' },
+  };
+
+  function tabFromPath(pathname) {
+    const clean = (pathname || '/').replace(/\/+$/, '') || '/';
+    if (clean === '/compare') return 'compare';
+    if (clean === '/guardrail') return 'guardrail';
+    if (clean === '/corpus') return 'corpus';
+    return 'explorer';
+  }
+
+  function activateTab(target, { push = false } = {}) {
+    const tab = TAB_ROUTES[target] ? target : 'explorer';
+    document.querySelectorAll('.nav-tab').forEach((el) => el.classList.toggle('active', el.dataset.tab === tab));
+    document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === `tab-${tab}`));
+    document.title = TAB_ROUTES[tab].title;
+    if (push && window.location.pathname !== TAB_ROUTES[tab].path) {
+      window.history.pushState({ tab }, '', TAB_ROUTES[tab].path);
+    }
+  }
+
   function wireTabs() {
-    document.querySelectorAll('.nav-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.nav-tab').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
+    document.querySelectorAll('.nav-tab').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        activateTab(el.dataset.tab, { push: true });
       });
     });
+    window.addEventListener('popstate', () => activateTab(tabFromPath(window.location.pathname)));
     document.querySelectorAll('#detail-sub-tabs .sub-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         STATE.sub = btn.dataset.sub;
@@ -486,11 +512,12 @@
       });
     });
     document.getElementById('corpus-search').addEventListener('input', (e) => renderCorpus(e.target.value));
+    activateTab(tabFromPath(window.location.pathname));
   }
 
   async function boot() {
     try {
-      const resp = await fetch('data/demo_bundle.json', { cache: 'no-cache' });
+      const resp = await fetch('/data/demo_bundle.json?v=2', { cache: 'no-cache' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       STATE.data = await resp.json();
       const firstPaths = currentRun().dossier.attack_paths || [];

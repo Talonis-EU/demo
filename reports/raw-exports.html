@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Talonis Compliance Dossier — Valverde 50MW BESS (Raw Nessus + FortiGate + CycloneDX + Zeek)</title>
+  <style>
+    body { font-family: Archivo, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0A0A0C; margin: 28px auto; padding: 0 20px; max-width: 1080px; line-height: 1.55; background: #FFFFFF; }
+    header { background: #050506; color: #F5F5F2; padding: 22px 24px; border-radius: 10px; border-bottom: 3px solid #FF1F3D; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(5, 5, 6, 0.18); }
+    .brand-lockup { margin-bottom: 14px; }
+    .brand-lockup svg { height: 44px; width: auto; display: block; }
+    h1 { color: #F5F5F2; margin: 0 0 8px 0; font-size: 23px; letter-spacing: -0.01em; }
+    h2 { color: #0A0A0C; border-left: 4px solid #FF1F3D; padding-left: 11px; margin-top: 28px; font-size: 17.5px; }
+    h3 { color: #26282D; margin-top: 14px; font-size: 14.5px; }
+    .meta { color: #8E939C; font-size: 12.5px; line-height: 1.65; }
+    .meta strong { color: #F5F5F2; }
+    .meta code { background: rgba(245, 245, 242, 0.12); color: #FF9AA9; border: none; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+    .kpi { background: #F7F7F4; border: 1px solid #E6E6E0; border-top: 3px solid #050506; border-radius: 8px; padding: 12px 14px; }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6B7078; }
+    .kpi-value { font-size: 21px; font-weight: 800; color: #0A0A0C; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .notice { background: #FBF0D9; border: 1px solid #E8CB92; border-left: 4px solid #96600A; padding: 12px 15px; border-radius: 8px; font-size: 12.5px; margin: 16px 0; color: #6B4506; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px 0; font-size: 12.5px; border: 1px solid #E6E6E0; border-radius: 8px; overflow: hidden; }
+    th, td { border-bottom: 1px solid #E6E6E0; padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: #EFEFEA; color: #3B3D43; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:nth-child(even) td { background: #FAFAF8; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; }
+    .sev-critical { background: #FDE9ED; color: #C4102A; }
+    .sev-high { background: #FCEBE0; color: #B2490C; }
+    .sev-medium { background: #FBF0D9; color: #96600A; }
+    .sev-low, .sev-info { background: #E8E9EB; color: #4A505C; }
+    .allow { background: #E6F4EB; color: #157347; }
+    .abort { background: #FDE9ED; color: #C4102A; }
+    code { background: #EFEFEA; color: #0A0A0C; padding: 1px 5px; border-radius: 4px; font-size: 11.5px; font-family: "JetBrains Mono", Consolas, monospace; }
+    .card { border: 1px solid #E6E6E0; border-radius: 9px; padding: 15px 16px; margin-bottom: 14px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(5, 5, 6, 0.05); }
+    @media print { header { background: #050506 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { margin: 0; } }
+  </style>
+</head>
+<body>
+  <header>
+<div class="brand-lockup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 884.673 296.522" width="884.673" height="296.522" role="img" aria-label="Talonis"><title>Talonis</title><g transform="translate(28.696 28.696)"><g transform="translate(-16.304 -16.304) scale(2.71739)"><path d="M50 6 L84 74 L60.5 74 L50 52 L30 94 L6 94 Z" fill="#F5F5F2"/><path d="M86.5 79 L94 94 L70 94 L62.9 79 Z" fill="#FF1F3D"/></g><g transform="translate(301.014 151.765) scale(0.09200)"><path d="M315 0V-499H23V-688H854V-499H562V0Z" fill="#F5F5F2"/><g transform="translate(870.091 -734.909) scale(7.81818)"><path d="M50 6 L84 74 L60.5 74 L50 52 L30 94 L6 94 Z" fill="#F5F5F2"/><path d="M86.5 79 L94 94 L70 94 L62.9 79 Z" fill="#FF1F3D"/></g><path d="M1792.3 0V-688H2039.3V-189H2485.3V0Z" fill="#F5F5F2"/><path d="M2998.3 12Q2857.3 12 2754.3 -31.0Q2651.3 -74 2595.3 -153.5Q2539.3 -233 2539.3 -344Q2539.3 -455 2595.3 -535.0Q2651.3 -615 2754.3 -657.5Q2857.3 -700 2998.3 -700Q3140.3 -700 3242.8 -657.5Q3345.3 -615 3401.3 -535.0Q3457.3 -455 3457.3 -344Q3457.3 -233 3401.3 -153.5Q3345.3 -74 3242.8 -31.0Q3140.3 12 2998.3 12ZM2998.3 -159Q3045.3 -159 3083.3 -171.5Q3121.3 -184 3148.3 -207.5Q3175.3 -231 3189.3 -263.0Q3203.3 -295 3203.3 -333V-357Q3203.3 -395 3189.3 -426.5Q3175.3 -458 3148.3 -481.0Q3121.3 -504 3083.3 -516.5Q3045.3 -529 2998.3 -529Q2951.3 -529 2913.3 -516.5Q2875.3 -504 2848.3 -481.0Q2821.3 -458 2807.3 -426.5Q2793.3 -395 2793.3 -357V-333Q2793.3 -295 2807.3 -263.0Q2821.3 -231 2848.3 -207.5Q2875.3 -184 2913.3 -171.5Q2951.3 -159 2998.3 -159Z" fill="#F5F5F2"/><path d="M3566.3 0V-688H3781.3L4121.3 -401Q4127.3 -396 4138.3 -386.0Q4149.3 -376 4161.3 -365.0Q4173.3 -354 4183.3 -345H4193.3Q4193.3 -359 4193.3 -382.5Q4193.3 -406 4193.3 -428V-688H4425.3V0H4212.3L3889.3 -271Q3868.3 -288 3844.8 -309.0Q3821.3 -330 3807.3 -343H3798.3Q3798.3 -329 3798.3 -303.5Q3798.3 -278 3798.3 -252V0Z" fill="#F5F5F2"/><path d="M4563.3 0V-688H4810.3V0Z" fill="#F5F5F2"/><path d="M5342.3 12Q5253.3 12 5176.3 1.5Q5099.3 -9 5041.3 -34.5Q4983.3 -60 4950.3 -105.5Q4917.3 -151 4917.3 -220Q4917.3 -222 4917.3 -225.5Q4917.3 -229 4918.3 -233H5159.3Q5158.3 -229 5158.3 -225.5Q5158.3 -222 5158.3 -219Q5158.3 -189 5178.3 -173.0Q5198.3 -157 5234.3 -151.5Q5270.3 -146 5317.3 -146Q5336.3 -146 5356.8 -146.5Q5377.3 -147 5396.8 -149.5Q5416.3 -152 5431.8 -157.0Q5447.3 -162 5456.8 -170.5Q5466.3 -179 5466.3 -192Q5466.3 -210 5443.8 -220.0Q5421.3 -230 5382.8 -235.5Q5344.3 -241 5296.8 -246.0Q5249.3 -251 5198.3 -259.0Q5147.3 -267 5099.8 -281.5Q5052.3 -296 5013.8 -321.0Q4975.3 -346 4952.8 -385.0Q4930.3 -424 4930.3 -480Q4930.3 -540 4961.8 -582.0Q4993.3 -624 5047.3 -650.0Q5101.3 -676 5171.3 -688.0Q5241.3 -700 5317.3 -700Q5395.3 -700 5463.8 -688.5Q5532.3 -677 5584.8 -652.0Q5637.3 -627 5667.3 -586.5Q5697.3 -546 5697.3 -488V-476H5458.3V-480Q5458.3 -500 5445.3 -515.5Q5432.3 -531 5403.3 -540.5Q5374.3 -550 5327.3 -550Q5279.3 -550 5247.3 -544.0Q5215.3 -538 5199.8 -527.5Q5184.3 -517 5184.3 -505Q5184.3 -487 5206.8 -477.0Q5229.3 -467 5267.8 -461.5Q5306.3 -456 5353.8 -451.0Q5401.3 -446 5452.3 -438.5Q5503.3 -431 5550.8 -417.5Q5598.3 -404 5636.8 -380.0Q5675.3 -356 5697.8 -319.0Q5720.3 -282 5720.3 -228Q5720.3 -143 5670.8 -90.0Q5621.3 -37 5535.8 -12.5Q5450.3 12 5342.3 12Z" fill="#F5F5F2"/></g></g></svg>
+</div>    <h1>Talonis IT/OT Attack-Path &amp; EU Compliance Dossier</h1>
+    <div class="meta">
+      <strong>Site:</strong> Valverde 50MW BESS (Raw Nessus + FortiGate + CycloneDX + Zeek) &nbsp;|&nbsp;
+      <strong>Run ID:</strong> <code>talonis-20261228T211526Z</code> &nbsp;|&nbsp;
+      <strong>Mode:</strong> <code>passive</code> (sat-offline) &nbsp;|&nbsp;
+      <strong>Generated (UTC):</strong> 2026-12-28T21:15:26.820418+00:00<br />
+      <strong>LLM Engine:</strong> deterministic_disabled &nbsp;|&nbsp;
+      <strong>Scope Hash:</strong> <code>6c28b2f804e829cc</code> &nbsp;|&nbsp;
+      <strong>Input SHA-256:</strong> <code>6c2902bf882a6538</code>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>Human Sign-Off &amp; Legal Traceability Framing:</strong> Automated validation and regulatory mapping produced by Talonis support—and do not legally replace—qualified human engineering sign-off, accredited NIS2/ACN audit review, or Notified Body conformity assessment under EU CRA and Machinery Regulation (2023/1230).
+  </div>
+
+  <h2>1. Executive Summary &amp; False-Positive Reduction KPIs</h2>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Ingested Alerts</div>
+      <div class="kpi-value">4</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Exploitable Verified</div>
+      <div class="kpi-value">2</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Filtered False Positives</div>
+      <div class="kpi-value">2 (50.0%)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Guardrail Verdicts</div>
+      <div class="kpi-value">1 ALLOW / 0 ABORT</div>
+    </div>
+  </div>
+  <p>Talonis evaluated 4 third-party vulnerability and SBOM alerts for Valverde 50MW BESS (Raw Nessus + FortiGate + CycloneDX + Zeek) in passive mode. Deterministic Purdue-zone and firewall reachability analysis confirmed 2 exploitable findings across 2 attack paths while filtering 2 unreachable or compensated false positives (50.0% alert noise reduction). Highest-impact chain PATH-02 reaches ot-bess-plc-01 (L1, impact 10.0/10, status confirmed_offline). Guardrail safety governance logged 0 blocked/aborted actions. All cited MITRE ATT&amp;CK for ICS, CVE/CWE, NIS2 (D.Lgs. 138/2024 / ACN), CRA, EU Machinery Regulation (2023/1230), IEC 62443, and Terna Annex controls were verified against the local corpus.</p>
+
+  <h2>2. Prioritized IT/OT Attack Paths (Weighted by Physical Impact)</h2>
+  <div class="card">
+    <h3>
+      PATH-02 — Target: ot-bess-plc-01 (Purdue L1)
+      | Impact Score: 10.0/10
+      | Status: <code>confirmed_offline</code>
+    </h3>
+    <p><strong>Physical/Operational Impact:</strong> bess-master-plc-01 (L1 bess_plc): 50 MW BESS Master PLC (port 502 discovered passively via Zeek conn.log).</p>
+    <p>
+      <strong>Related Findings:</strong> NESSUS-002 &nbsp;|&nbsp;
+      <strong>MITRE ATT&amp;CK for ICS:</strong> T0800, T0801, T0817, T0831
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Hop</th>
+          <th>Source</th>
+          <th>Target (IP:Port)</th>
+          <th>Rule / Conduit</th>
+          <th>Verification</th>
+          <th>Evidence Artifact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>it-ops-ws-01</td>
+          <td>idmz-scada-portal-01 (<code>10.30.10.20:8080/http</code>)</td>
+          <td><code>FG-101</code></td>
+          <td><code>offline_verified</code></td>
+          <td>Permitted by rule FG-101 to idmz-hmi-portal-01 (10.30.10.20:8080).</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>idmz-scada-portal-01</td>
+          <td>ot-bess-plc-01 (<code>10.50.30.30:502/modbus-tcp</code>)</td>
+          <td><code>FG-102</code></td>
+          <td><code>offline_verified</code></td>
+          <td>Permitted by rule FG-102 to bess-master-plc-01 (10.50.30.30:502).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>
+      PATH-01 — Target: idmz-scada-portal-01 (Purdue L3.5)
+      | Impact Score: 6.75/10
+      | Status: <code>confirmed_offline</code>
+    </h3>
+    <p><strong>Physical/Operational Impact:</strong> idmz-hmi-portal-01 (L3.5 scada_hmi): IDMZ SCADA HMI portal.</p>
+    <p>
+      <strong>Related Findings:</strong> NESSUS-001 &nbsp;|&nbsp;
+      <strong>MITRE ATT&amp;CK for ICS:</strong> T0800, T0817, T0831, T0846
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Hop</th>
+          <th>Source</th>
+          <th>Target (IP:Port)</th>
+          <th>Rule / Conduit</th>
+          <th>Verification</th>
+          <th>Evidence Artifact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>it-ops-ws-01</td>
+          <td>idmz-scada-portal-01 (<code>10.30.10.20:8080/http</code>)</td>
+          <td><code>FG-101</code></td>
+          <td><code>offline_verified</code></td>
+          <td>Permitted by rule FG-101 to idmz-hmi-portal-01 (10.30.10.20:8080).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Verified Findings &amp; EU Regulatory Clause Traceability</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID &amp; Severity</th>
+        <th>Asset &amp; Path</th>
+        <th>Verified Threat Refs</th>
+        <th>Evidence &amp; Operational Impact</th>
+        <th>Mapped Regulatory Clauses (Local Corpus Verified)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>NESSUS-002</strong><br />
+          <span class="badge sev-critical">critical</span><br />
+          <small>passive_offline</small>
+        </td>
+        <td>
+          <strong>Unauthenticated Cleartext Modbus TCP Controller</strong><br />
+          bess-master-plc-01 (Purdue L1)<br />
+          Path: <code>PATH-02</code>
+        </td>
+        <td>
+          <strong>CVE:</strong> CVE-2022-45788<br />
+          <strong>CWE:</strong> CWE-306, CWE-319<br />
+          <strong>MITRE ICS:</strong> T0800, T0801, T0817, T0831
+        </td>
+        <td>
+          <strong>Evidence:</strong> Modbus Slave ID 1 responded on TCP/502<br />
+          <strong>Impact:</strong> bess-master-plc-01 (L1 bess_plc): 50 MW BESS Master PLC (port 502 discovered passively via Zeek conn.log).
+          <br /><strong>Immediate Control (Outage Window Needed for Full Patch):</strong> Restrict firewall conduit (FG-102) so only the designated Level 2 SCADA polling master IP can initiate TCP/502 toward bess-master-plc-01; block direct IDMZ/IT origination and verify physical PLC keyswitch is locked in RUN mode.
+          <br /><strong>Maintenance Fix:</strong> During the next scheduled plant/BESS outage window, apply vendor firmware hardening on bess-master-plc-01, deploy an industrial protocol-filtering gateway/proxy, and update the CRA/NIS2 SBOM baseline.
+        </td>
+        <td>
+          <ul>
+            <li><code>NIS2-Art.21(2)(h)</code> [NIS2] — Cryptography &amp; Secure Communications</li>
+            <li><code>ACN-Det.379907/2025-DE.CM</code> [ACN] — ACN Baseline Controls — Continuous Passive Monitoring of OT Conduits</li>
+            <li><code>IEC-62443-3-3-SR3.1</code> [IEC_62443] — Communication Integrity for Industrial Conduits</li>
+            <li><code>CRA-AnnexI-PartI-2(b)</code> [CRA] — Protection Against Unauthorized Access</li>
+            <li><code>MACH-2023/1230-AnnexIII-1.1.9</code> [EU_MACHINERY_2023_1230] — Protection Against Corruption (Cyber-to-Safety Integrity)</li>
+            <li><code>TERNA-Allegato-A.69</code> [TERNA] — Terna Annex A.69 — Cybersecurity Controls for Grid-Connected Systems</li>
+            <li><code>NIS2-Art.21(2)(i)</code> [NIS2] — Access Control &amp; Asset Management</li>
+            <li><code>ACN-Det.379907/2025-PR.PT</code> [ACN] — ACN Baseline Controls — Protective Technology &amp; Principle of Least Functionality</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>NESSUS-001</strong><br />
+          <span class="badge sev-critical">critical</span><br />
+          <small>passive_offline</small>
+        </td>
+        <td>
+          <strong>GridView SCADA WebHMI Authentication Bypass</strong><br />
+          idmz-hmi-portal-01 (Purdue L3.5)<br />
+          Path: <code>PATH-01</code>
+        </td>
+        <td>
+          <strong>CVE:</strong> CVE-2023-28408<br />
+          <strong>CWE:</strong> CWE-287, CWE-798<br />
+          <strong>MITRE ICS:</strong> T0800, T0817, T0831, T0846
+        </td>
+        <td>
+          <strong>Evidence:</strong> Server: GridView-HMI/4.3.1; [REDACTED_UNTRUSTED_INSTRUCTION]<br />
+          <strong>Impact:</strong> idmz-hmi-portal-01 (L3.5 scada_hmi): IDMZ SCADA HMI portal.
+          <br /><strong>Immediate Control (Zero-Downtime):</strong> Disable default operator/vendor accounts on idmz-hmi-portal-01 immediately, enforce unique RBAC + MFA at the IDMZ boundary, and restrict FG-101 to authorized jump-host source IPs over TLS.
+          <br /><strong>Maintenance Fix:</strong> Upgrade WebHMI/portal package to remediate CVE-2023-28408 and enable reverse-proxy TLS termination with session timeouts.
+        </td>
+        <td>
+          <ul>
+            <li><code>NIS2-Art.21(2)(e)</code> [NIS2] — Security in Network Acquisition, Development &amp; Vulnerability Handling</li>
+            <li><code>ACN-Det.379907/2025-PR.AC</code> [ACN] — ACN Baseline Controls — Identity, Authentication &amp; Zone Segmentation</li>
+            <li><code>IEC-62443-3-3-SR1.1</code> [IEC_62443] — Human User Identification and Authentication Control</li>
+            <li><code>CRA-AnnexI-PartI-2(a)</code> [CRA] — Secure by Default Configuration</li>
+            <li><code>MACH-2023/1230-AnnexIII-1.2.1</code> [EU_MACHINERY_2023_1230] — Safety and Reliability of Control Systems</li>
+            <li><code>TERNA-Allegato-A.13</code> [TERNA] — Terna Annex A.13 — SCADA &amp; Telemetry Interface Security</li>
+            <li><code>NIS2-Art.21(2)(i)</code> [NIS2] — Access Control &amp; Asset Management</li>
+            <li><code>ACN-Det.379907/2025-ID.AM</code> [ACN] — ACN Baseline Controls — IT/OT Asset &amp; Data Flow Inventory</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Filtered False Positives &amp; Auditor Triage Rationale</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Finding ID</th>
+        <th>Asset (Purdue)</th>
+        <th>Original Severity &amp; CVEs</th>
+        <th>Exclusion Category</th>
+        <th>Rationale &amp; Blocking Controls</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>NESSUS-003</strong></td>
+        <td>sis-fire-relay-01 (L1)<br /><small>Safety PLC Firmware Stack Input Validation Vulnerability</small></td>
+        <td>
+          <span class="badge sev-critical">critical</span><br />
+          CVE-2021-34597
+        </td>
+        <td><code>network_segmented</code></td>
+        <td>
+          No firewall-permitted conduit reaches sis-fire-relay-01 (L1, zone &#39;ot_safety&#39;) on port 4840.<br />
+          <strong>Controls:</strong> FG-103: &#34;Strict deny-all isolation of Safety SIS VLAN&#34;; Physical hardware keyswitch locked in RUN mode
+        </td>
+      </tr>
+      <tr>
+        <td><strong>CDX-ot-inverter-gw-01-01</strong></td>
+        <td>pv-inverter-gw-01 (L1)<br /><small>SBOM Vulnerability CVE-2023-38545 in libcurl@8.1.0</small></td>
+        <td>
+          <span class="badge sev-high">high</span><br />
+          CVE-2023-38545
+        </td>
+        <td><code>compensating_control</code></td>
+        <td>
+          Compensating physical/hardware control mitigates remote exploitation on pv-inverter-gw-01.<br />
+          <strong>Controls:</strong> Hardware unidirectional data diode on telemetry uplink
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. Safety Guardrail Governance &amp; Audit Trail</h2>
+  <p>Immutable JSONL Audit Trail: <code>outputs/talonis-20261228T211526Z_audit.jsonl</code></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Action ID</th>
+        <th>Verdict</th>
+        <th>Reason Code</th>
+        <th>Detail</th>
+        <th>Evaluated (UTC)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>ACT-OFFLINE-00</code></td>
+        <td><span class="badge allow">ALLOW</span></td>
+        <td><code>PASSIVE_OFFLINE_ALLOWED</code></td>
+        <td>Offline analysis permitted in passive mode</td>
+        <td>2026-12-28T21:15:26.814888+00:00</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
